@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Portal — Quiz Web App</title>
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --accent-2:#06b6d4;
+      --border:#e6e9ef;
+      --text:#0f1724;
+      --radius:10px;
+      font-family:Inter,system-ui,Arial,sans-serif;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+    }
+    .container{
+      max-width:1100px;
+      margin:36px auto;
+      padding:20px;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+    }
+    h1{
+      font-size:22px;
+      margin:0;
+    }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.08);
+      border:1px solid var(--border);
+      margin-bottom:16px;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      text-decoration:none;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#fff;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--text);
+      border:1px solid rgba(15,23,42,0.08);
+      box-shadow:none;
+    }
+    .btn + .btn{
+      margin-left:8px;
+    }
+
+    /* Forms / fields used by admin.js */
+    .field{
+      margin-bottom:12px;
+    }
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:600;
+      font-size:13px;
+    }
+    .input,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    textarea,
+    select{
+      width:100%;
+      padding:8px 10px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      font-size:14px;
+      box-sizing:border-box;
+    }
+    textarea{
+      min-height:70px;
+      resize:vertical;
+    }
+
+    /* Dashboard layout */
+    #admin-dashboard .cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    /* Table (students + questions) */
+    table.table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      font-size:14px;
+      background:var(--card);
+    }
+    table.table th,
+    table.table td{
+      padding:10px 8px;
+      border-bottom:1px solid var(--border);
+      text-align:left;
+    }
+    table.table th{
+      background:#f3f4f8;
+      font-weight:700;
+    }
+    table.table tr:last-child td{
+      border-bottom:none;
+    }
+
+    /* Modal / popup for Analyse + Edit Question */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,0.55);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:1200;
+    }
+    .modal{
+      width:min(900px,96%);
+      background:#ffffff;
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 20px 60px rgba(15,23,42,0.25);
+      max-height:90vh;
+      overflow:auto;
+    }
+
+    /* Question analysis styling */
+    .q-block{
+      border-top:1px solid var(--border);
+      padding-top:10px;
+      margin-top:10px;
+    }
+    .q-options-row{
+      margin-top:6px;
+      padding:6px 8px;
+      border-radius:6px;
+    }
+    .q-options-row.correct{
+      background:rgba(34,197,94,0.08);
+      border-left:4px solid #22c55e;
+    }
+    .q-options-row.wrong-picked{
+      background:rgba(239,68,68,0.08);
+      border-left:4px solid #ef4444;
+    }
+    .badge{
+      display:inline-block;
+      padding:3px 8px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:600;
+    }
+    .badge.green{
+      background:rgba(34,197,94,0.12);
+      color:#15803d;
+    }
+    .badge.red{
+      background:rgba(239,68,68,0.12);
+      color:#b91c1c;
+    }
+
+    footer{
+      margin-top:26px;
+      text-align:center;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    @media(max-width:768px){
+      .container{padding:16px;margin:16px auto;}
+      header{flex-direction:column;align-items:flex-start;gap:10px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="brand">
+        <div class="logo">Ad</div>
+        <div>
+          <h1>Admin Portal</h1>
+          <div class="small">Manage questions and review student quiz performance</div>
+        </div>
+      </div>
+      <nav>
+        <a href="index.html" class="btn ghost">Back to Landing</a>
+      </nav>
+    </header>
+
+    <!-- LOGIN CARD -->
+    <section class="card" id="admin-login-section">
+      <h2 style="margin-top:0;margin-bottom:8px;">Admin Login</h2>
+      <p class="small" style="margin-top:0;margin-bottom:12px;">
+        Use your administrator credentials to access the dashboard.
+      </p>
+      <form id="admin-login-form">
+        <div class="field">
+          <label for="admin-username">Username</label>
+          <input type="text" id="admin-username" class="input" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" class="input" required>
+        </div>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD CARD (hidden until login) -->
+    <section class="card" id="admin-dashboard" style="display:none;">
+      <h2 style="margin-top:0;margin-bottom:10px;">Dashboard</h2>
+      <div class="small" style="margin-bottom:12px;">
+        View student results, analyse attempts and manage quiz questions.
+      </div>
+
+      <div class="cta">
+        <button id="view-students" class="btn">View Student Results</button>
+        <button id="manage-questions" class="btn ghost">Set / Manage Questions</button>
+        <button id="logout-admin" class="btn ghost">Logout</button>
+      </div>
+
+      <!-- dynamic content from admin.js (tables/forms) -->
+      <div id="admin-content"></div>
+    </section>
+
+    <!-- POPUP MODAL (Analyse + Edit Question share this) -->
+    <div id="admin-popup" class="modal-backdrop" style="display:none;">
+      <div class="modal">
+        <h3 style="margin-top:0;">Details</h3>
+        <div id="admin-popup-content" style="margin-top:8px;">
+          <!-- Filled by admin.js: analyseStudent() / openEditQuestion() -->
+        </div>
+        <div style="margin-top:16px;text-align:right;">
+          <button id="close-admin-popup" class="btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Admin Panel • Quiz Web App
+    </footer>
+
+  </div>
+
+  <!-- your existing admin.js -->
+  <script src="js/admin.js"></script>
+</body>
+</html>

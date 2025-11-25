@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Portal — Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Modern Ed-Tech Light Theme - Clean, Professional, University-Grade */
+    :root {
+      --bg-primary: #f8f9fe; /* Soft lavender-white */
+      --bg-secondary: #ffffff;
+      --bg-gradient: linear-gradient(135deg, #f5f7ff 0%, #eef2ff 50%, #faf5ff 100%);
+      
+      --card-bg: #ffffff;
+      --card-shadow: 0 4px 24px rgba(99, 102, 241, 0.08);
+      --card-shadow-hover: 0 12px 48px rgba(99, 102, 241, 0.15);
+      --card-border: rgba(139, 92, 246, 0.08);
+      
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      
+      --primary: #6366f1; /* Indigo - main brand */
+      --primary-dark: #4338ca; /* Dark indigo for text/buttons */
+      --secondary: #8b5cf6; /* Purple accent */
+      --success: #10b981; /* Emerald */
+      --warning: #f59e0b; /* Amber */
+      --info: #3b82f6; /* Blue */
+      --admin: #ef4444; /* Red for admin */
+      
+      --btn-dark: #1e293b; /* Dark slate for ALL buttons */
+      --btn-text: #ffffff; /* White text for buttons */
+      
+      --border: #e2e8f0;
+      --radius: 20px;
+      --radius-sm: 12px;
+      
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 400;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      height: 100%; margin: 0; padding: 0;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Subtle animated mesh background */
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+      pointer-events: none; z-index: 0;
+      animation: meshFloat 20s ease-in-out infinite;
+    }
+
+    @keyframes meshFloat {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    .container {
+      max-width: 1100px; margin: 0 auto; padding: 56px 32px; position: relative; z-index: 1;
+    }
+
+    /* Header with elegant glass morphism */
+    header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px;
+      background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); 
+      padding: 24px 32px; border-radius: var(--radius);
+      box-shadow: var(--card-shadow); border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden;
+    }
+
+    /* Subtle shimmer effect */
+    header::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    header:hover::before { left: 100%; }
+
+    header:hover {
+      box-shadow: var(--card-shadow-hover); transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    .brand { display: flex; gap: 18px; align-items: center; }
+
+    .logo {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 800; font-size: 22px; font-family: 'Sora', sans-serif;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease; position: relative;
+    }
+
+    .logo::after {
+      content: ''; position: absolute; inset: 0; border-radius: 16px;
+      background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3));
+      opacity: 0; transition: opacity 0.3s;
+    }
+
+    .logo:hover { transform: scale(1.08) rotate(-5deg); }
+    .logo:hover::after { opacity: 1; }
+
+    h1 { 
+      font-size: 28px; margin: 0; font-weight: 700; color: var(--primary-dark);
+      font-family: 'Sora', sans-serif; letter-spacing: -0.5px;
+    }
+
+    p.lead { 
+      margin: 6px 0 0; color: var(--text-secondary); font-weight: 500; font-size: 15px;
+    }
+
+    /* Matched grid layout - both sections same width */
+    .hero {
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); /* Equal width columns */
+      gap: 32px; 
+      max-width: 900px; /* Constrain total width for balance */
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg); border-radius: var(--radius); padding: 32px;
+      box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative; overflow: hidden;
+    }
+
+    /* Gradient accent line on top */
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--info));
+      opacity: 0; transition: opacity 0.3s;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card:hover {
+      box-shadow: var(--card-shadow-hover); transform: translateY(-8px);
+      border-color: rgba(139, 92, 246, 0.15);
+    }
+
+    h2, h3 { 
+      margin-top: 0; margin-bottom: 16px; font-weight: 700; font-size: 22px; 
+      color: var(--text-primary); font-family: 'Sora', sans-serif; letter-spacing: -0.3px;
+      text-align: center; /* CENTERED HEADINGS */
+    }
+
+    h2 { 
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .small { 
+      font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-weight: 400;
+    }
+
+    /* Student section description styled as feature list */
+    .hero > section:first-child .small {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.04), rgba(139, 92, 246, 0.04));
+      padding: 18px 20px; border-radius: var(--radius-sm);
+      border-left: 4px solid var(--primary);
+      box-shadow: inset 0 1px 3px rgba(99, 102, 241, 0.05);
+    }
+
+    .cta { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+
+    /* ALL BUTTONS: Dark background + White text */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 28px; border-radius: var(--radius-sm);
+      text-decoration: none; 
+      color: var(--btn-text) !important; /* Force white text */
+      font-weight: 600; font-size: 15px; letter-spacing: 0.3px;
+      border: none; cursor: pointer; position: relative; overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: var(--btn-dark) !important; /* Dark for all buttons */
+      box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+      min-height: 52px; font-family: inherit;
+    }
+
+    /* Subtle gradient shine effect */
+    .btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%); transition: transform 0.6s;
+    }
+
+    .btn:hover::before { transform: translateX(100%); }
+
+    /* Primary CTA buttons - Indigo dark */
+    .btn.primary,
+    a[href="student.html"] {
+      background: linear-gradient(135deg, var(--primary-dark), #312e81) !important;
+      box-shadow: 0 6px 20px rgba(67, 56, 202, 0.3);
+    }
+
+    /* Admin button - Red dark */
+    a[href="admin.html"] {
+      background: linear-gradient(135deg, #dc2626, #991b1b) !important;
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    /* Check button - Emerald dark */
+    #view-usn-btn {
+      background: linear-gradient(135deg, #059669, #047857) !important;
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Ghost/Secondary buttons - Slate dark */
+    .btn.ghost,
+    #open-result {
+      background: linear-gradient(135deg, #475569, #334155) !important;
+      box-shadow: 0 4px 16px rgba(71, 85, 105, 0.25);
+    }
+
+    /* Close button - Dark gray (highly visible) */
+    #close-view-result {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  min-height: auto;
+  background: rgba(100, 116, 139, 0.1) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+#close-view-result::before {
+  content: '✕';
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
+#close-view-result:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+#close-view-result:hover::before {
+  color: #ef4444;
+}
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02); 
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:active { transform: translateY(-1px) scale(0.98); }
+
+    /* Ed-Tech Icons */
+    a[href="student.html"]::before { content: '🎓'; font-size: 20px; }
+    #open-result::before { content: '📊'; font-size: 18px; }
+    a[href="admin.html"]::before { content: '👨‍🏫'; font-size: 20px; }
+    #view-usn-btn::before { content: '🔍'; font-size: 18px; }
+    #close-view-result::before { 
+      content: '✕'; font-size: 18px; font-weight: 900; 
+      background: rgba(255,255,255,0.2); padding: 2px 6px; 
+      border-radius: 4px; margin-right: 4px;
+    }
+
+    /* Admin rules list */
+    ul.small { 
+      padding-left: 0; margin: 16px 0 0; list-style: none;
+    }
+
+    ul.small li { 
+      margin-bottom: 10px; color: var(--text-secondary); padding-left: 24px; position: relative;
+      font-size: 14px; line-height: 1.6;
+    }
+
+    ul.small li::before {
+      content: '✓'; position: absolute; left: 0; top: 0;
+      color: var(--success); font-weight: 700; font-size: 16px;
+      background: rgba(16, 185, 129, 0.1); padding: 2px 6px; border-radius: 4px;
+    }
+
+    footer {
+      margin-top: 56px; color: var(--text-muted); font-size: 14px; text-align: center;
+      padding: 28px; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(10px);
+      border-radius: var(--radius); border: 1px solid var(--border);
+    }
+
+    .inline-form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+    input[type="text"] {
+      padding: 14px 20px; border-radius: var(--radius-sm); 
+      border: 2px solid var(--border);
+      background: var(--bg-secondary); color: var(--text-primary); 
+      width: 260px; font-size: 15px; font-family: inherit;
+      transition: all 0.3s ease; box-shadow: inset 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    input[type="text"]:focus {
+      outline: none; border-color: var(--primary); 
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), inset 0 2px 4px rgba(0,0,0,0.04);
+      transform: scale(1.02);
+    }
+
+    input[type="text"]::placeholder { color: var(--text-muted); }
+
+    .modal-backdrop {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; z-index: 1200;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal {
+      width: min(520px,94%); background: var(--card-bg); border-radius: var(--radius);
+      padding: 40px; max-height: 90vh; overflow: auto; 
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--card-border);
+      animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position:relative;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal h3 { 
+  color: var(--primary); 
+  margin-bottom: 24px; 
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* ADD standard property */
+  color: transparent; /* ADD fallback */
+}
+
+    .modal label { 
+      display: block; margin-bottom: 10px; font-weight: 600; 
+      color: var(--text-primary); font-size: 15px;
+    }
+
+    #view-result-content { margin: 24px 0 12px; min-height: 60px; }
+
+    #view-result-content p { 
+      margin: 12px 0; padding: 16px 20px; 
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.04));
+      border-left: 4px solid var(--success); border-radius: var(--radius-sm); 
+      color: var(--text-primary); font-weight: 500;
+      box-shadow: 0 2px 8px rgba(16,185,129,0.1);
+    }
+
+    #view-result-content p[style*="ef4444"],
+    #view-result-content p[style*="color:#ef4444"] { 
+      background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(239,68,68,0.04));
+      border-left-color: #ef4444; color: #dc2626;
+      box-shadow: 0 2px 8px rgba(239,68,68,0.1);
+    }
+
+    @media(max-width:900px){
+      .hero{ grid-template-columns: 1fr; max-width: 100%; }
+      .container{padding:32px 20px}
+      header{flex-direction:column;gap:16px;text-align:center;padding:24px 20px}
+      .brand { flex-direction: column; gap: 12px; }
+      input[type="text"] { width: 100%; }
+    }
+
+    /* Subtle animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .logo { animation: float 6s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Qz</div>
+        <div>
+          <h1>Quiz Portal</h1>
+          <p class="lead">Professional, randomized quizzes — secure and flexible</p>
+        </div>
+      </div>
+      <nav>
+        <!-- admin button on top removed as requested -->
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h2 style="margin-top:0">Welcome Students</h2>
+        <p class="small">
+          Register quickly and start the timed quiz. Each quiz is randomized — question order,
+          phrasing and answer positions are shuffled for fairness.
+        </p>
+
+        <div class="cta" style="margin-top:18px">
+          <a href="student.html" class="btn primary">Register and Start Quiz</a>
+          <button id="open-result" class="btn ghost"
+                  style="background:transparent;color:var(--text);border:1px solid rgba(15,23,36,0.06);padding:10px 14px">
+            View Results
+          </button>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Admin</h3>
+        <p class="small">
+          Admins can add or edit questions, view student attempts and export results via the admin panel.
+        </p>
+
+        <div style="margin-top:18px">
+          <a href="admin.html" class="btn primary" style="width:100%;text-align:center">Admin Login</a>
+        </div>
+
+        <!--div style="margin-top:16px">
+          <p class="small"><strong>Quick rules:</strong></p>
+          <ul class="small">
+            <li>Question order randomized per attempt</li>
+            <li>Correct option position randomized</li>
+            <li>Wrong options chosen from teacher-supplied pool</li>
+            <li>Formulas displayed when present</li>
+          </ul>
+        </div-->
+      </aside>
+    </main>
+
+    <footer>
+      2025 | All rights reserved
+    </footer>
+  </div>
+
+  <!-- View Result Modal (triggered from landing page) -->
+  <div id="view-result-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <button id="close-view-result" aria-label="Close"></button>
+      <h3>View Result</h3>
+      <div style="margin-bottom:8px">
+        <label style="display:block;margin-bottom:6px;font-weight:700">Enter USN</label>
+        <div class="inline-form">
+          <input id="view-usn" type="text" placeholder="Enter USN">
+          <button id="view-usn-btn" class="btn primary">Check</button>
+        </div>
+      </div>
+      <div id="view-result-content" class="small"></div>
+      <!--div style="margin-top:6px">
+        <button id="close-view-result" class="btn">Close</button>
+      </div-->
+    </div>
+  </div>
+
+  <script>
+    // Handle View Result modal behavior
+    document.addEventListener('DOMContentLoaded', () => {
+      const openBtn  = document.getElementById('open-result');
+      const modal    = document.getElementById('view-result-modal');
+      const closeBtn = document.getElementById('close-view-result');
+      const checkBtn = document.getElementById('view-usn-btn');
+      const input    = document.getElementById('view-usn');
+      const content  = document.getElementById('view-result-content');
+
+      function showModal() {
+        modal.style.display = 'flex';
+        input.focus();
+        content.innerHTML = '';
+      }
+      function closeModal() {
+        modal.style.display = 'none';
+        input.value = '';
+        content.innerHTML = '';
+      }
+
+      openBtn.addEventListener('click', showModal);
+      closeBtn.addEventListener('click', closeModal);
+
+      checkBtn.addEventListener('click', async () => {
+        const usn = input.value.trim();
+        if (!usn) {
+          content.innerHTML = '<p style="color:#ef4444">Please enter USN</p>';
+          return;
+        }
+        content.innerHTML = '<p class="small">Checking result…</p>';
+
+        try {
+          const res = await fetch('/api/result/' + encodeURIComponent(usn));
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Result not found');
+
+          // Simple: show Score as X/10 (adjust if your total changes)
+          const score = (data && typeof data.score === 'number') ? data.score : 0;
+
+          content.innerHTML = `
+            <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+            <p><strong>USN:</strong> ${escapeHtml(data.usn)}</p>
+            <p><strong>Score:</strong> ${score} / 10</p>
+          `;
+        } catch (err) {
+          content.innerHTML = '<p style="color:#ef4444">' +
+            escapeHtml(err.message || 'Could not fetch result') + '</p>';
+        }
+      });
+
+      function escapeHtml(s){
+        if(!s) return '';
+        return String(s)
+          .replace(/&/g,'&amp;')
+          .replace(/</g,'&lt;')
+          .replace(/>/g,'&gt;')
+          .replace(/"/g,'&quot;')
+          .replace(/'/g,'&#039;');
+      }
+    });
+  </script>
+</body>
+</html>
